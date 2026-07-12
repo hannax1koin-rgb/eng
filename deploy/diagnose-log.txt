@@ -1,0 +1,63 @@
+Starting diagnosis at Fri 06/26/2026  2:42:57.87 
+Step 1: Variables 
+ROOT_DIR=D:\6-19-2026\deploy\.. 
+NSSM_EXE=D:\6-19-2026\deploy\..\deploy\nssm\nssm.exe 
+Full path: D:\6-19-2026\deploy\diagnose.bat 
+Step 2: Admin check 
+Admin check errorlevel: 2 
+Step 3: NSSM check 
+NSSM found 
+Step 4: Node.js 
+C:\Program Files\nodejs\node.exe
+where node errorlevel: 0 
+Step 5: npm install (backend) 
+Current dir: 
+D:\6-19-2026\Engineering-System-Backend-main
+Starting npm install... 
+
+up to date, audited 365 packages in 6s
+
+42 packages are looking for funding
+  run `npm fund` for details
+
+11 vulnerabilities (8 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm install exit: 0 
+Step 6: npm install (frontend) 
+Starting npm install... 
+
+up to date, audited 297 packages in 10s
+
+59 packages are looking for funding
+  run `npm fund` for details
+
+16 vulnerabilities (6 moderate, 10 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+npm install exit: 0 
+Step 7: npm install (admin-panel) 
+Starting npm install... 
+
+up to date, audited 186 packages in 4s
+
+33 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm install exit: 0 
+Step 8: NSSM test 
+NSSM run exit: 0 
+DONE 

@@ -1,0 +1,20 @@
+{
+  "defaults": {
+    "id": "PUT_REAL_MONGO_ID_HERE",
+    "projectId": "PUT_REAL_PROJECT_ID_HERE",
+    "companyId": "PUT_REAL_COMPANY_ID_HERE",
+    "stageKey": "BATTALION_REGISTRATION",
+    "branchKey": "general",
+    "employeeKey": "docs-employee",
+    "officeKey": "publishing"
+  },
+  "/users/read/:id": {
+    "id": "PUT_REAL_USER_ID_HERE"
+  },
+  "/projects/update/:id": {
+    "id": "PUT_REAL_PROJECT_ID_HERE"
+  },
+  "/companies/read/:id": {
+    "id": "PUT_REAL_COMPANY_ID_HERE"
+  }
+}

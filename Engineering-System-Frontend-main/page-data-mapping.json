@@ -1,0 +1,596 @@
+{
+  "generatedFrom": {
+    "scope": [
+      "http://localhost:5173/procurement/memos",
+      "http://localhost:5173/budget-office/financial-deductions",
+      "http://localhost:5173/budget-office/contract-budget-statement",
+      "http://localhost:5173/budget-office/contract-budget-statement/form",
+      "http://localhost:5173/project-collection-followup/project-status",
+      "http://localhost:5173/project-collection-followup/reports",
+      "http://localhost:5173/project-collection-followup/sales-tax"
+    ],
+    "notes": [
+      "This mapping documents UI labels, fields, table cells, tabs/actions, and data lineage (static, dynamic, transform, and processing).",
+      "When a value is shown as '-' in the UI, that fallback is included under processing rules."
+    ]
+  },
+  "pages": [
+    {
+      "url": "/procurement/memos",
+      "component": "src/components/pages/ProcurementMemos/ProcurementMemos.jsx",
+      "dataSources": [
+        {
+          "type": "api",
+          "name": "getAllFinancialTransactions",
+          "file": "src/api/financialTransactionAPI.js",
+          "request": {
+            "contracts": "GET /contracts?page=1&limit=100",
+            "companies": "GET /companies?limit=500"
+          },
+          "processing": [
+            "Merges contract records with company names using company _id map.",
+            "Returns synthetic shape { financialTransactions, docs } for UI use."
+          ]
+        }
+      ],
+      "staticElements": [
+        { "type": "badge", "label": "TRDD_UF" },
+        { "type": "badge", "label": "20252028" },
+        { "type": "title", "label": "محضر اجراءات الفتح والبت الفني" },
+        { "type": "button", "label": "قسم المشتريات" },
+        { "type": "button", "label": "اجراءات التعاقد / التوريدات" }
+      ],
+      "headerFields": [
+        { "label": "البحث", "source": "local uncontrolled input", "kind": "static-input" },
+        { "label": "كود المشروع", "value": "4585551456", "kind": "static-readonly" },
+        { "label": "العام المالي", "source": "fiscalYearOptions constant", "kind": "static-select" },
+        { "label": "نوع اللجنة", "source": "committeeTypes constant", "kind": "static-select" },
+        { "label": "التاريخ", "value": "2025/8/5", "kind": "static-readonly" },
+        { "label": "اليوم", "value": "السبت", "kind": "static-readonly" },
+        { "label": "بيان اللجنة", "source": "local input", "kind": "local-state" }
+      ],
+      "tables": [
+        {
+          "name": "projectsGrid",
+          "columns": ["كود المشروع", "اسم المشروع", "تكلفة المشروع", "كود الفرع", "اسم الفرع المنفذ", "البحث / مسح"],
+          "rowSource": "procurements map",
+          "rowMapping": {
+            "code": "item.projectCode || item.projectNumber || '-'",
+            "name": "item.projectName || item.name || '-'",
+            "totalCost": "item.projectCost ? item.projectCost.toLocaleString('ar-EG') : '-'",
+            "branchCode": "item.branchCode || '-'",
+            "branchName": "item.branchName || '-'"
+          },
+          "actions": ["search icon button", "clear icon button"]
+        },
+        {
+          "name": "committeeGrid",
+          "columns": ["الرتبة", "الأسم", "الوظيفة", "توقيع|تعمل"],
+          "rowSource": "committeeMembers constant",
+          "processing": "Last column renders checkbox badge from hasSigned (technical-decision tab) or isActive (other tabs)."
+        }
+      ],
+      "tabs": [
+        {
+          "key": "company-offers",
+          "label": "عروض الشركات",
+          "actionsPanel": ["طباعة نموذج 6/أ", "طباعة نموذج 6/ب", "طباعة نموذج 6/ج", "طباعة نموذج 7"],
+          "content": {
+            "tables": [
+              {
+                "name": "offersCompanyTable",
+                "columns": ["المسلسل", "الكود", "اسم الشركة", "نوع العرض", "رقم الموافقة الامنية", "التأمين الابتدائي", "تاريخها", "عدد الاوراق", "نوع الورقة", "تم"],
+                "rowSource": "offers mapped from procurements"
+              }
+            ]
+          }
+        },
+        {
+          "key": "technical-opening",
+          "label": "اجراءات الفتح الفني",
+          "actionsPanel": ["طباعة نموذج 6/أ", "طباعة نموذج 6/ب", "طباعة نموذج 6/ج", "طباعة نموذج 7"],
+          "content": {
+            "tables": [
+              {
+                "name": "technicalOpeningTable",
+                "columns": ["كود الشركة", "اسم الشركة", "نوع العرض", "نوع الورقة", "عدد الاوراق", "تاريخها"],
+                "rowSource": "offers mapped from procurements"
+              }
+            ]
+          }
+        },
+        {
+          "key": "technical-decision",
+          "label": "اجراءات البت الفني",
+          "actionsPanel": ["طباعة نموذج 9", "طباعة نموذج 10/أ", "طباعة نموذج 10/ب", "طباعة نموذج1/ أ", "خطاب القرارات", "خطاب اللجنة"],
+          "content": {
+            "tables": [
+              {
+                "name": "technicalDecisionOffers",
+                "columns": ["كود الشركة", "اسم الشركة", "نوع العرض", "قرار اللجنة", "تاريخ البت الفني", "الفرار"],
+                "rowSource": "offers mapped from procurements",
+                "processing": "Decision and ruling cells are static AppSelect controls bound to constant decisionOptions."
+              },
+              {
+                "name": "technicalDecisionItems",
+                "columns": ["الصنف", "اسم صنف الشركة في العرض", "قرار اللجنة", "أسباب الفرار"],
+                "rowSource": "offerItems constant",
+                "processing": "Decision/reason are static AppSelect controls using decisionOptions and reasonOptions constants."
+              }
+            ]
+          }
+        },
+        {
+          "key": "financial-opening",
+          "label": "اجراءات الفتح المالي",
+          "actionsPanel": ["طباعة نموذج 12/أ", "طباعة نموذج 12/ب", "المراجعة المحاسبية", "182/12 طباعة", "طباعة نموذج 16 ب 182"],
+          "content": {
+            "tables": [
+              {
+                "name": "financialOpeningTable",
+                "columns": ["كود الشركة", "المسلسل", "الشركة", "نوع العرض", "التأمين الابتدائي", "الاوراق المالية", "قيمة العرض المالي"],
+                "rowSource": "offers mapped from procurements"
+              }
+            ]
+          }
+        },
+        {
+          "key": "financial-decision",
+          "label": "اجراءات البت المالي",
+          "actionsPanel": ["طباعة لطلب الفتح الفني", "تسجيل الفوز المالي", "طباعة نموذج 19", "طباعة نموذج 19 ب", "توزيع بن الشركات 1-", "المحاضر رقم 1-", "طباعة نموذج 16 ب 2-", "المحاضر رقم 2-", "15/182 طباعة", "طباعة نموذج 16 ب 182"],
+          "content": {
+            "tables": [
+              {
+                "name": "financialDecisionCompanies",
+                "columns": ["كود الشركة", "مسلسل", "اسم الشركة", "نوع العرض", "أرقام البنود", "القيمة المالية", "المراجعة المالية", "الخصم%", "القيمة بعد الخصم", "مستبعد"],
+                "rowSource": "offers mapped from procurements"
+              },
+              {
+                "name": "financialDecisionItems",
+                "columns": ["كود البند", "البند", "اسم الصنف", "وحدة القياس", "الكمية", "سعر الشركة", "سعر بعد الخصم", "الخصم", "الإجمالي", "قرار اللجنة"],
+                "rowSource": "offerItems constant",
+                "processing": "Decision cell uses static AppSelect with decisionOptions."
+              }
+            ],
+            "summaryFields": [
+              { "label": "الإجمالي", "value": "1,105,377,052", "kind": "static-readonly" },
+              { "label": "المبلغ", "value": "1,102,000,000", "kind": "static-readonly" },
+              { "label": "المخصص", "value": "اعمال انشائية", "kind": "static-readonly" },
+              { "label": "وصف المشروع", "value": "الواجهة البحرية", "kind": "static-readonly" }
+            ]
+          }
+        },
+        {
+          "key": "supply-order",
+          "label": "أمر التوريد",
+          "actionsPanel": ["انشاء أمر توريد", "انشاء أمر توريد", "طباعة أمر التوريد", "نموذج 19 / 1 ب", "نموذج 1 ب / 1", "خزنة / كشف", "طباعة حجم العرواني", "طباعة محضر جرد الخضمات"],
+          "content": {
+            "fields": [
+              { "label": "رقم أمر التوريد", "value": "13/15", "kind": "static-readonly" },
+              { "label": "تاريخ أمر التوريد", "value": "2025/5/2", "kind": "static-readonly" },
+              { "label": "الشركة", "value": "مكتب البنوق للمقاولات", "kind": "static-readonly" },
+              { "label": "الموضوع", "source": "local input", "kind": "local-state" },
+              { "label": "قيمة أمر التوريد", "value": "1,105,377,052", "kind": "static-readonly" },
+              { "label": "نسبة الخصم %", "source": "local input", "kind": "local-state" },
+              { "label": "القيمة بعد الخصم", "value": "1,105,377,052", "kind": "static-readonly" },
+              { "label": "نسبة الضمان", "source": "local input", "kind": "local-state" },
+              { "label": "قيمة الضمان", "value": "55,268,852", "kind": "static-readonly" },
+              { "label": "المجموعة الصنفية", "source": "inline static select option", "kind": "static-select" },
+              { "label": "ملاحظات", "source": "local input", "kind": "local-state" }
+            ],
+            "tables": [
+              {
+                "name": "supplyItemsTable",
+                "columns": ["رقم البند", "الوحدة", "الكمية", "سعر الوحدة", "الأجمالي"],
+                "rowSource": "supplyItems constant"
+              },
+              {
+                "name": "budgetAllocationsTable",
+                "columns": ["الكود", "المخصص", "المبلغ", "وصف المشروع", "Active"],
+                "rowSource": "budgetAllocations constant",
+                "processing": "Active renders visual checkbox badge from isActive boolean."
+              }
+            ]
+          }
+        },
+        {
+          "key": "form-19-notes",
+          "label": "ملاحظات نموذج 19",
+          "actionsPanel": ["طباعة نموذج 6/أ", "طباعة نموذج 6/ب", "طباعة نموذج 6/ج", "طباعة نموذج 7"],
+          "content": {
+            "staticMessage": "ملاحظات نموذج 19 — شاشة مرجعية لإدخال الملاحظات النهائية قبل الإغلاق."
+          }
+        }
+      ],
+      "derivedMappings": {
+        "offersRow": {
+          "sequence": "index + 1",
+          "companyCode": "item.companyData?.companyCode || '-'",
+          "companyName": "item.companyData?.companyName || '-'",
+          "offerType": "item.companyData?.offerType || '-'",
+          "securityApproval": "item.companyData?.serialOrder || '-'",
+          "bidBond": "item.projectCost || '-'",
+          "bidBondDate": "item.createdAt ? new Date(item.createdAt).toLocaleDateString('ar-EG') : '-'",
+          "documentCount": "item.quantity || '-'",
+          "documentType": "item.category || '-'",
+          "isVerified": "!!item.isContracted",
+          "hasSigned": "!!item.mainCompletion",
+          "decisionDate": "item.createdAt ? new Date(item.createdAt).toLocaleDateString('ar-EG') : '-'"
+        }
+      }
+    },
+    {
+      "url": "/budget-office/financial-deductions",
+      "component": "src/components/pages/BudgetOffice/FinancialDeductions.jsx",
+      "dataSources": [
+        {
+          "type": "api",
+          "name": "getFinancialDeductions",
+          "request": "GET /financial-deductions?page=<page>&limit=10&search=<search>",
+          "responseUsage": "data.data as rows, data.pagination.pages as totalPages"
+        },
+        {
+          "type": "api-mutations",
+          "operations": [
+            "createFinancialDeduction: POST /financial-deductions",
+            "updateFinancialDeduction: PATCH /financial-deductions/:id",
+            "deleteFinancialDeduction: DELETE /financial-deductions/:id",
+            "approveDeduction: PATCH /financial-deductions/:id/approve"
+          ],
+          "sideEffects": ["toast notifications", "query invalidate financialDeductions"]
+        }
+      ],
+      "queryAndFilters": {
+        "urlParams": ["page", "search"],
+        "searchBehavior": "SearchInput updates URL params and resets page to 1",
+        "paginationBehavior": "Pagination updates page param while keeping search"
+      },
+      "staticElements": [
+        { "type": "title", "label": "تسجيل المخصمات المالية" },
+        { "type": "badge", "label": "TRDD_UF" },
+        { "type": "badge", "label": "20252028" },
+        { "type": "button", "label": "قسم العقود" },
+        { "type": "button", "label": "اجراثات التعاقد /قسم العقود" },
+        { "type": "button", "label": "+ إضافة مخصم مالي" }
+      ],
+      "table": {
+        "columns": ["الإجراءات", "الحالة", "المبلغ الصافي", "قيمة الخصم", "المبلغ الأصلي", "نوع الخصم", "اسم المقاول", "تاريخ الخصم", "رقم الخصم"],
+        "rowSource": "deductions array from API",
+        "cellProcessing": {
+          "الحالة": "status mapped via statusMap into Arabic label + CSS class",
+          "المبالغ": "netAmount/deductionAmount/originalAmount formatted using toLocaleString('ar-EG') else '-'",
+          "تاريخ الخصم": "new Date(deductionDate).toLocaleDateString('ar-EG') else '-'",
+          "الإجراءات": "edit always; approve only when status==='pending'; delete always"
+        },
+        "emptyState": "لا توجد مخصمات مالية"
+      },
+      "modalForm": {
+        "title": "إضافة مخصم مالي | تعديل مخصم مالي",
+        "fields": [
+          { "name": "projectId", "label": "رقم تعريف المشروع", "source": "formData.projectId || formData.project?._id", "requiredByValidation": true },
+          { "name": "fiscalYear", "label": "العام المالي", "requiredByValidation": false },
+          { "name": "budgetCode", "label": "كود الموازنة", "requiredByValidation": false },
+          { "name": "itemCode", "label": "كود البند", "requiredByValidation": false },
+          { "name": "disbursementCode", "label": "كود الصرف", "requiredByValidation": false },
+          { "name": "beneficiaryEntity", "label": "الجهة المستفيدة", "requiredByValidation": false },
+          { "name": "deductionItem", "label": "بند الخصم", "requiredByValidation": false },
+          { "name": "beneficiaryEntitySecondary", "label": "الجهة المستفيدة", "requiredByValidation": false },
+          { "name": "allocationValue", "label": "قيمة المخصص", "type": "number", "requiredByValidation": false },
+          { "name": "contractorName", "label": "اسم المقاول", "requiredByValidation": true },
+          { "name": "contractNumber", "label": "رقم العقد", "requiredByValidation": false },
+          {
+            "name": "deductionType",
+            "label": "نوع الخصم",
+            "type": "select",
+            "options": ["تأخير في التنفيذ", "جودة غير مطابقة", "غرامة تأخير", "خصم ضمان", "خصم تأمينات", "خصم مواد", "خصم عمالة", "أخرى"],
+            "requiredByValidation": true
+          },
+          { "name": "originalAmount", "label": "المبلغ الأصلي", "type": "number", "requiredByValidation": true },
+          { "name": "deductionAmount", "label": "قيمة الخصم", "type": "number", "requiredByValidation": true },
+          { "name": "deductionDate", "label": "تاريخ الخصم", "type": "date", "requiredByValidation": true },
+          { "name": "deductionReason", "label": "سبب الخصم", "requiredByValidation": false },
+          { "name": "notes", "label": "ملاحظات", "requiredByValidation": false }
+        ],
+        "processing": [
+          "On submit, normalizeFinancialDeductionPayload maps aliases (number->deductionNumber, contractor->contractorName, type->deductionType).",
+          "Numeric fields converted to Number when possible: originalAmount, deductionAmount, netAmount.",
+          "Validation requires: deductionNumber, deductionDate, contractorName, deductionType, originalAmount, deductionAmount, netAmount.",
+          "If missing, validationErrors map set and toast lists missing Arabic field labels."
+        ],
+        "actions": ["cancel resets modal/selection/form/errors", "submit triggers create or update mutation"]
+      }
+    },
+    {
+      "url": "/budget-office/contract-budget-statement",
+      "component": "src/components/pages/BudgetOffice/ContractBudgetStatement/index.jsx",
+      "dataSources": [
+        {
+          "type": "api",
+          "name": "getContractBudgetStatements",
+          "request": "GET /contracts + GET /companies (merged in API helper)",
+          "params": "page, limit, search, projectCode, financialYear"
+        }
+      ],
+      "filters": [
+        { "label": "كود المشروع", "state": "projectCodeInput" },
+        { "label": "العام المالي", "state": "financialYearInput" },
+        { "label": "البحث", "state": "searchInput" }
+      ],
+      "processing": [
+        "Search commits trimmed fields to committed object and resets page=1.",
+        "Clear empties all filter inputs and committed filters.",
+        "Rows normalized by toStatementListRow helper with text fallback '-', numeric fallback 0, and Arabic number formatting for amounts."
+      ],
+      "table": {
+        "columns": ["الإجراءات", "الحالة", "نسبة الصرف %", "المبلغ المصروف", "الموازنة الكلية", "اسم المقاول", "اسم المشروع", "كود المشروع"],
+        "rowSource": "extractStatements(data)",
+        "rowMapping": {
+          "status": "readText(base.status)",
+          "disbursementPercentage": "readNumber(disbursementData.disbursementPercentage,0)",
+          "totalDisbursed": "formatArabicNumber(disbursementData.totalDisbursed)",
+          "totalBudget": "formatArabicNumber(disbursementData.totalBudget)",
+          "contractorName": "readText(contractualData.contractorName)",
+          "projectName": "readText(projectData.projectName)",
+          "projectCode": "readText(base.projectCode)"
+        },
+        "actions": [
+          "فتح الصفحة navigates to /budget-office/contract-budget-statement/form/:id when id exists",
+          "+ إضافة بيان جديد navigates to /budget-office/contract-budget-statement/form"
+        ]
+      }
+    },
+    {
+      "url": "/budget-office/contract-budget-statement/form",
+      "component": "src/components/pages/BudgetOffice/ContractBudgetStatement/ContractBudgetStatementFormPage.jsx",
+      "mode": ["create when no statementId", "edit-view bootstrap when statementId exists"],
+      "dataSources": [
+        {
+          "type": "api",
+          "name": "getContractBudgetStatementById",
+          "enabledWhen": "statementId exists",
+          "processing": [
+            "Maps contract/project/company payload into form local state once via loadedFromBackend guard.",
+            "Contract amount formatted with toLocaleString('ar-EG') before assignment."
+          ]
+        }
+      ],
+      "staticElements": [
+        { "type": "badge", "label": "TRDD_UF" },
+        { "type": "badge", "label": "20252028" },
+        { "type": "title", "label": "تسجيل بيان التعاقد والموازنة والصرف" },
+        { "type": "button", "label": "الرجوع للقائمة" },
+        { "type": "button", "label": "حفظ البيان" }
+      ],
+      "sections": [
+        {
+          "title": "بيانات المشروع",
+          "labels": ["رقم المشروع", "العام المالي", "اسم المشروع", "كود نوع المشروع", "تاريخ بداية المشروع", "تاريخ نهاية المشروع", "الاتفاق/العقد", "جهة التمويل", "الجهة المستفيدة", "الفرع المسئول", "المشروع الرئيسى", "كود الشركة"],
+          "stateObject": "projectData",
+          "keyProcessing": "labels normalized by replacing spaces with '_' and removing '/' ':' before key lookup/write"
+        },
+        {
+          "title": "بيانات تعاقدية",
+          "labels": ["رقم المشروع", "رقم المسلسل", "وصف المشروع", "العام المالي", "الموازنة", "البند", "الصرف", "بند الخصم", "القيمة التعاقدية", "كود الشركة", "القيمة التقديرية"],
+          "stateObject": "contractualData"
+        },
+        {
+          "title": "بيانات الصرف",
+          "labels": ["القيمة التعاقدية", "المتبقي من الرصيد", "سابق صرفة", "اجمالي المنصرف"],
+          "stateObject": "disbursementSummary"
+        },
+        {
+          "title": "صرف خامات",
+          "labels": ["العام المالي", "الميزانية", "البت الفرعي", "الصرف", "بند الخصم", "رقم المشروع"],
+          "stateObject": "materialData"
+        }
+      ],
+      "editableTables": [
+        {
+          "title": "جدول بيانات الصرف",
+          "columns": ["رقم الاخطار", "تاريخ الصرف", "المبلغ المنصرف", "الرصيد السابق", "الرصيد الحالي", "كود الشركة", "اسم الشركة", "رقم الدفعة", "الملاحظات"],
+          "rowsState": "disbursementRows",
+          "initialRows": [{ "id": 1 }],
+          "actions": ["إضافة صف appends {id: prev.length + 1}"],
+          "processing": "Each cell key is normalized column label and updates row object by index"
+        },
+        {
+          "title": "جدول صرف الخامات",
+          "columns": ["الكود", "وصف الخامات", "الوحدة", "الكمية", "سعر الوحدة", "الاجمالي"],
+          "rowsState": "materialRows",
+          "initialRows": [{ "id": 1 }],
+          "actions": ["إضافة صف appends {id: prev.length + 1}"],
+          "processing": "اجمالي صرف الخامات = sum(Number(row['الاجمالي']) || 0) over materialRows"
+        }
+      ],
+      "computedDisplays": [
+        { "label": "اجمالي صرف الخامات", "formula": "materialRows.reduce(sum + normalized total)", "format": "toLocaleString('ar-EG')" }
+      ]
+    },
+    
+    {
+      "url": "/project-collection-followup/project-status",
+      "component": "src/components/pages/ProjectCollectionFollowup/ProjectStatusRegisterPage.jsx",
+      "dataSources": [
+        {
+          "type": "api",
+          "name": "getProjects",
+          "request": "GET /projects with query built by buildProjectStatusQuery",
+          "enabledWhen": "committed query exists"
+        }
+      ],
+      "searchArea": {
+        "fields": ["رقم المشروع", "العام المالي"],
+        "actions": ["بحث", "مسح"],
+        "tabsLikeModes": [
+          {
+            "key": "by_number",
+            "label": "ابحث برقم المشروع",
+            "queryMapping": "{ code: term, projectCode: term } + optional fiscalYear & financialYear"
+          },
+          {
+            "key": "by_name",
+            "label": "ابحث باسم المشروع",
+            "queryMapping": "{ name: term, projectName: term } + optional fiscalYear & financialYear"
+          }
+        ]
+      },
+      "detailPanel": {
+        "source": "normalizeProjectStatusDetails(selectedProject, committed)",
+        "fallback": "withDisplayFallback => '-'",
+        "fields": [
+          "رقم المشروع", "نوع المشروع", "تاريخ البداية", "تاريخ النهاية", "تاريخ ورود الكارت", "تاريخ البت الفنى", "تاريخ البت المالي", "التكلفة التقديرية", "قيمة الارتباط", "قيمة الصرف", "الفرع المسئول", "الجهة المستفيدة", "اسم الشركة", "اسم الموظف", "الميوانية", "الحـرف", "البلـد", "اخر موقف", "وصف المشروع", "بلد الخصم", "ملاحظات"
+        ],
+        "fieldDerivationExamples": {
+          "estimatedCost": "project.estimatedCost || last(project.estimatedCosts[].value)",
+          "commitmentValue": "project.commitmentValue || last(project.contractPermissions[].value)",
+          "disbursementValue": "project.disbursementValue || last(project.withdrawalPermissions[].value)"
+        }
+      },
+      "auditTrailTable": {
+        "source": "resolveAuditTrail(project) -> project.auditTrail|auditRows|history else []",
+        "sourceBadge": "بيانات فعلية when source=real, otherwise بيانات تجريبية",
+        "columns": ["الكود", "وصف الحدث", "تاريخ الحدث", "الفرع/المكتب/القسم المسئول", "الكود", "اسم المستخدم", "ملاحظات"],
+        "rowMapping": ["actionCode", "description", "eventDateTime", "department", "departmentCode", "userName", "notes || '-'"],
+        "emptyState": "لا توجد بيانات"
+      }
+    },
+    {
+      "url": "/project-collection-followup/reports",
+      "component": "src/components/pages/ProjectCollectionFollowup/ReportsPrintPage.jsx",
+      "dataSources": [
+        {
+          "type": "api",
+          "name": "getProjects",
+          "request": "GET /projects with search or projectCode and optional financialYear",
+          "enabledWhen": "committedSearch.term exists"
+        }
+      ],
+      "searchArea": {
+        "tabsLikeModes": [
+          { "key": "by_number", "label": "ابحث برقم المشروع", "searchInputLabel": "كود المشروع الرئيسى" },
+          { "key": "by_name", "label": "ابحث باسم المشروع", "searchInputLabel": "اسم المشروع" }
+        ],
+        "inputs": ["searchTerm", "fiscalYear"],
+        "actions": ["بحث", "مسح"]
+      },
+      "autofilledFields": {
+        "source": "first project from API result",
+        "mapping": {
+          "كود المشروع الرئيسى": "projectCode || code",
+          "اسم المشروع": "projectName || name",
+          "كود الشركة": "companyCode || company.companyCode",
+          "اسم الشركة": "companyName || company.companyName",
+          "المستفيد": "beneficiaryName || beneficiary (stored in state but not displayed as input)",
+          "الفرع": "branchName || branch (stored in state but not displayed as input)"
+        }
+      },
+      "manualFields": [
+        { "label": "الموظف", "state": "employeeCode" },
+        { "label": "اسم الموظف", "state": "employeeName" }
+      ],
+      "actionButtons": {
+        "source": "reportButtons constant",
+        "labels": [
+          "طباعة التقرير",
+          "طباعة المتأخرات من التسويات",
+          "اوامر توريد لم ترد لها التسوية",
+          "اوامر توريد التى تم خروجها للهيئة"
+        ],
+        "processing": "Buttons currently visual only; no click handler logic attached."
+      }
+    },
+    {
+      "url": "/project-collection-followup/sales-tax",
+      "component": "src/components/pages/ProjectCollectionFollowup/SalesTaxFormPage.jsx",
+      "dataSources": [
+        {
+          "type": "api",
+          "name": "getProjects",
+          "request": "GET /projects with committed object { projectCode }",
+          "enabledWhen": "committed.projectCode exists"
+        }
+      ],
+      "searchArea": {
+        "field": "كود المشروع",
+        "actions": ["بحث", "مسح"],
+        "processing": "بحث commits trimmed projectCode; مسح resets committed, formData, and projectSummary"
+      },
+      "projectSummaryTable": {
+        "columns": ["رقم المشروع", "اسم المشروع", "تكلفة المشروع", "كود الفرع", "اسم الفرع المنفذ"],
+        "source": "projectSummary state hydrated from matched project where item.projectCode === committed.projectCode",
+        "mapping": {
+          "رقم المشروع": "project.projectCode",
+          "اسم المشروع": "project.projectName",
+          "تكلفة المشروع": "project.estimatedCost",
+          "كود الفرع": "project.responsibleBranch",
+          "اسم الفرع المنفذ": "project.responsibleBranch"
+        },
+        "fallback": "'-' when empty"
+      },
+      "formFields": {
+        "source": "formFields constant (29 fields)",
+        "fullMapping": [
+          { "key": "supplyOrderValue", "label": "قيمة امر التوريد" },
+          { "key": "taxRate", "label": "نسبة الضريبة" },
+          { "key": "taxValue", "label": "قيمة الضريبة" },
+          { "key": "orderContractNumber", "label": "رقم الامر/العقد" },
+          { "key": "orderContractDate", "label": "تاريخ الامر/العقد" },
+          { "key": "roundingValue", "label": "قيمة التقريب" },
+          { "key": "partValue", "label": "قيمة جزء" },
+          { "key": "contractDate", "label": "تاريخ التعاقد" },
+          { "key": "advancePaymentRate", "label": "نسبة الدفعة المقدمة" },
+          { "key": "advancePaymentValue", "label": "قيمة الدفعة المقدمة" },
+          { "key": "proofCalculatedValue", "label": "القيمة المحسوبة الاثبات" },
+          { "key": "proofRatio", "label": "النسبة" },
+          { "key": "proofPercentValue", "label": "القيمة %" },
+          { "key": "proofNumbers", "label": "الارقام" },
+          { "key": "industryCalculatedValue", "label": "القيمة المحسوبة الصناعة" },
+          { "key": "industryRatio", "label": "النسبة" },
+          { "key": "industryPercentValue", "label": "القيمة %" },
+          { "key": "industryNumbers", "label": "الارقام" },
+          { "key": "company", "label": "الشركة" },
+          { "key": "companyAddress", "label": "عنوان الشركة" },
+          { "key": "responsibleManagerName", "label": "اسم المدير المسؤل" },
+          { "key": "advanceStatement", "label": "بيان السلفة" },
+          { "key": "taxValueSecond", "label": "قيمة الضريبة" },
+          { "key": "salesTaxRegistrationNumber", "label": "رقم التسجيل بضريبة المبيعات" },
+          { "key": "relatedTaxAuthority", "label": "المأمورية التابعة لها" },
+          { "key": "taxFileNumber", "label": "رقم الملف الضريبي" },
+          { "key": "generalTaxCardNumber", "label": "رقم البطاقة الضريبية عامة" },
+          { "key": "taxFileNumberSecond", "label": "رقم الملف الضريبي" },
+          { "key": "commercialRegisterNumber", "label": "رقم السجل التجاري" }
+        ],
+        "processing": [
+          "emptyForm is generated from the formFields list; each key initialized to ''.",
+          "On project load, company field is auto-prefilled from project.company while preserving existing typed value fallback."
+        ]
+      },
+      "actions": {
+        "primaryButtons": [
+          "طباعة النموذج ١ ضريبة مبيعات",
+          "طباعة التمويل/ج",
+          "تحميل ملكية المستندات",
+          "العقد / بدون سفر",
+          "العقد بدون قديم",
+          "طباعة العقد / قانون ٢٠٤ معدل اضافية",
+          "طباعة العقد / قانون ٢٠٤ معدل بلا ضرائب",
+          "طباعة الاقرار",
+          "طباعة لنموذج ٤١ جزء",
+          "طباعة لنموذج ٤١ مجموع"
+        ],
+        "secondaryButtons": [
+          "طباعة الشهادة",
+          "طباعة الاقرار",
+          "طباعة العقد / قانون ٢٠٠٤ معدل بلفعة",
+          "طباعة العقد / بدون قديم / سفر",
+          "طباعة العقد / قانون ٢٠٠٤ اضافية",
+          "طباعة لنموذج ١ معدل بلا ضرائب",
+          "تحميل النسان",
+          "طباعة البعد العقد الجديد / سفر",
+          "طباعة إعداد العقد / سفر"
+        ],
+        "processing": "Buttons are currently presentational without click handlers."
+      }
+    }
+  ]
+}

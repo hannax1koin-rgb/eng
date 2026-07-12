@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Engineering System Frontend
+Comment=Starts the Vite frontend server for the engineering system.
+# Edit FRONTEND_HOST to control which IP address serves the frontend.
+# Edit VITE_API_BASE_URL and VITE_PROXY_TARGET if the backend runs on a different host.
+Exec=env FRONTEND_HOST=0.0.0.0 FRONTEND_PORT=5173 VITE_API_BASE_URL=http://localhost:5000/api VITE_PROXY_TARGET=http://localhost:5000 bash -lc '"$(dirname "%k")/start-frontend.sh"'
+# Replace the value below with an absolute icon path or a theme icon name.
+Icon=utilities-terminal
+Terminal=true
+Categories=Development;
+StartupNotify=true

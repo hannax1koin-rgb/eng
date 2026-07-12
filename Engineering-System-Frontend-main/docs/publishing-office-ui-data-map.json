@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "generatedFrom": "frontend source analysis",
+    "note": "Request item #2 repeats the same URL as item #1 but asks for 4 tabs. This file maps both the 5-tab /publishing-office/projects-data screen and the 4-tab Project Detail screen implementation used for publishing-office project details.",
+    "primaryDataPipelines": {
+      "projects": {
+        "endpoint": "GET /projects",
+        "frontendApi": "getProjects",
+        "normalizers": ["normalizeProject", "resolveValue", "formatDate"],
+        "writeback": "PATCH /projects/:id via updateProjectData/updateProjectPublication"
+      },
+      "collections": {
+        "endpoints": ["GET /extract-advances", "GET /companies"],
+        "frontendApi": "getCollections",
+        "normalizers": ["unwrapExtracts", "toCollection", "toCompaniesMap"],
+        "writeback": "PUT /extract-advances/:id via updateCollection"
+      },
+      "bookletSales": {
+        "endpoints": ["GET /contracts", "GET /companies"],
+        "frontendApi": "getBookletSales",
+        "normalizers": ["unwrapContracts", "toBookletSale", "makeCompaniesMap"],
+        "writeback": [
+          "PATCH /projects/:id candidateCompanies via updateProjectPublication",
+          "local optimistic react-query cache patch"
+        ]
+      },
+      "publicationMemos": {
+        "endpoints": ["GET /procurements", "GET /companies"],
+        "frontendApi": "getPublicationMemos",
+        "normalizers": ["buildPublicationMemosQueryParams", "unwrapList", "toMemo", "toCompaniesMap"],
+        "writeback": "No backend update in page-level route; action buttons show toasts"
+      }
+    }
+  },
+  "request_1": {
+    "route": "/publishing-office/projects-data",
+    "pageComponent": "src/components/pages/PublishingOffice/ProjectsData/index.jsx",
+    "staticElements": [
+      { "type": "badge", "text": "TRDD_UF", "dataSource": "hardcoded static text" },
+      { "type": "badge", "text": "20252028", "dataSource": "hardcoded static text" },
+      { "type": "title", "text": "بيانات المشروع", "dataSource": "hardcoded static text" },
+      { "type": "button", "text": "قسم العقود", "dataSource": "hardcoded static text", "action": "none" },
+      { "type": "button", "text": "اجراثات التعاقد /قسم العقود", "dataSource": "hardcoded static text", "action": "none" }
+    ],
+    "searchArea": {
+      "inputs": [
+        { "field": "projectCodeInput", "label": "كود المشروع", "commitToQuery": "committed.projectCode", "processing": ["trim"] },
+        { "field": "financialYearInput", "label": "العام المالي", "commitToQuery": "committed.financialYear", "processing": ["trim"] },
+        { "field": "searchInput", "label": "البحث", "commitToQuery": "committed.search", "processing": ["trim"] }
+      ],
+      "queryTrigger": ["بحث button", "Enter key"],
+      "queryFn": {
+        "reactQueryKey": ["projectDataPage", "committed"],
+        "enabledWhen": "at least one committed filter is non-empty",
+        "apiCall": "getProjects({ search: committed.search || committed.projectCode || committed.financialYear, limit: 50 })",
+        "responseExtract": "payload?.data?.docs || payload?.data || []",
+        "recordSelection": "first project only (projects[0])"
+      },
+      "clearBehavior": "resets all local filters and committed state"
+    },
+    "projectHeaderDynamicFields": [
+      { "label": "كود المشروع", "source": "normalizeProject(projects[0]).projectCode", "fallback": "empty string" },
+      { "label": "العام المالي", "source": "normalizeProject(projects[0]).financialYear", "fallback": "empty string" },
+      { "label": "اسم المشروع", "source": "normalizeProject(projects[0]).projectName", "fallback": "empty string" },
+      { "label": "تم العثور على X مشروع", "source": "projects.length", "shownWhen": "projects.length > 1" }
+    ],
+    "tabs": {
+      "project": {
+        "label": "المشروع",
+        "component": "ProjectTab",
+        "fields": [
+          "projectCode (disabled)", "projectType", "financialYear", "projectName", "issueDate(date)", "siteExitDate(date)",
+          "contractingMethod", "actualStartDate(date)", "actualEndDate(date)", "ownerEntity", "estimatedCost(number)",
+          "costPercentage(number)", "treasuryCode", "responsibleBranch", "company", "publicationDate(date)",
+          "openingDate(date)", "responsibleEmployee", "mainProject"
+        ],
+        "dataHydration": "useEffect copies normalized project fields into local formData using resolveValue/formatDate",
+        "saveFlow": "PATCH /projects/:id with formData via updateProjectData; ownerEntity sanitized if not valid ObjectId",
+        "otherControls": ["حفظ التغييرات", "تسجيل جهة جديدة (no handler)", "طباعة تقرير اللجان (no handler)"]
+      },
+      "conditions": {
+        "label": "شروط المشروع",
+        "component": "ProjectConditionsTab",
+        "inputFields": ["conditionTypeCode", "conditionTypeName", "serialCode", "conditionDesc", "value"],
+        "tableColumns": ["ترتيب الشروط", "كود نوع الشرط", "اسم نوع الشرط", "مسلسل/ الكود", "وصف الشرط", "القيمة", "حذف"],
+        "dataSource": "project.projectConditions || []",
+        "rowProcessing": "normalizeCondition(cond, index) aliases conditionCode/type/... to UI columns",
+        "actions": [
+          "register: append new condition then PATCH /projects/:id",
+          "delete: remove by index then PATCH /projects/:id",
+          "تحميل شروط المذكرة button has no handler"
+        ]
+      },
+      "companies": {
+        "label": "ترشيح الشركات",
+        "component": "CandidateCompaniesTab",
+        "filters": [
+          { "field": "companySearch", "processing": "case-insensitive includes on normalized companyName" },
+          { "field": "recordSearch", "processing": "case-insensitive includes on normalized commercialRegister" }
+        ],
+        "addFormFields": ["registrationNumber", "companies", "recordNumber", "recordNameNumber"],
+        "listPanel": "candidateNames = filteredCompanies.map(normalizeCandidateCompany(...).companyName)",
+        "tableColumns": ["الشركات", "رقم السجل", "رقم الموافقة"],
+        "rowCells": {
+          "الشركات": "normalized companyName",
+          "رقم السجل": "normalized commercialRegister",
+          "رقم الموافقة": "normalized securityApprovalNumber"
+        },
+        "actions": [
+          "add company: append local form model then PATCH /projects/:id candidateCompanies",
+          "delete selected: remove selectedCompanyIndex then PATCH",
+          "بحث button has no handler"
+        ]
+      },
+      "workItems": {
+        "label": "أصنف المشروع",
+        "component": "WorkItemsTab",
+        "addFormFields": ["serial", "desc", "code", "unit", "quantity", "value", "total(disabled)"],
+        "processing": [
+          "on quantity/value change: total = parseFloat(quantity||0) * parseFloat(value||0)",
+          "stored as string"
+        ],
+        "tableColumns": ["م", "الوصف", "الكود", "الوحدة", "الكمية", "سعر الوحدة", "الإجمالي", "حذف"],
+        "rowFormatting": "item.total formatted with toLocaleString('ar-EG') when present",
+        "actions": ["add item: append to project.workItems then PATCH", "delete item by index then PATCH"]
+      },
+      "printMemos": {
+        "label": "طباعة المذكرات",
+        "component": "PrintMemosTab",
+        "leftInfoFields": ["رقم المشروع=project.projectCode", "نوع المشروع=project.projectType", "اسم المشروع=project.projectName"],
+        "buttons": [
+          "طباعة الشركات المرشحة", "طباعة كشف الاصناف", "طباعة عرض الاصناف", "طباعة العرض بالشروط الجديدة",
+          "طباعة العقد", "طباعة العقد فارغ", "طباعة العقد / بسطر", "طباعة الشهادة"
+        ],
+        "actionProcessing": "all buttons call handlePrint => alert with selected label (placeholder only)"
+      }
+    }
+  },
+  "request_2": {
+    "interpretedRoute": "/publishing-office/projects-details/:projectCode (4 tabs)",
+    "pageComponent": "src/components/pages/PublishingOffice/ProjectDetail/index.jsx",
+    "note": "User provided same URL text as item #1; actual 4-tab implementation exists in ProjectDetail component.",
+    "dataFetch": {
+      "apiCall": "getProjectPublications({ search: projectCode, limit: 1 })",
+      "selectedRecord": "response.data.projectPublications[0]"
+    },
+    "tabs": [
+      { "id": "projectPublication", "label": "بيانات المشروع بالنشر", "component": "ProjectPublicationTab", "dataMode": "view/edit form", "save": "updateProjectPublication -> sanitizeProjectPublicationPatchPayload" },
+      { "id": "collections", "label": "التحصيلات", "component": "CollectionsTab", "dataMode": "table + add/delete modal flows", "sourceApi": "getCollections" },
+      { "id": "bookletSales", "label": "بيع الكراسات", "component": "BookletSalesTab", "dataMode": "upper sales + lower candidate companies", "sourceApis": ["getBookletSales", "getProjectPublications"] },
+      { "id": "publicationMemos", "label": "مذكرات النشر", "component": "PublicationMemosTab", "dataMode": "table + add/delete modal flows", "sourceApi": "getPublicationMemos" }
+    ]
+  },
+  "request_3": {
+    "route": "/collections",
+    "component": "src/components/pages/Collections/Collections.jsx",
+    "topStatic": ["TRDD_UF", "20252028", "التحصيلات", "قسم العقود", "اجراثات التعاقد /قسم العقود"],
+    "filters": [
+      { "label": "كود المشروع", "state": "projectNumber", "commit": "committed.projectNumber", "param": "projectNumber" },
+      { "label": "العام المالي", "state": "financialYear", "commit": "committed.financialYear", "paramBehavior": "sent as search only when explicit search is empty" },
+      { "label": "بحث", "state": "search", "commit": "committed.search", "param": "search" }
+    ],
+    "query": {
+      "api": "getCollections({ page, limit:10, ...committedFilters })",
+      "internalApiProcessing": "GET /extract-advances + GET /companies, then map extract -> collection row via toCollection()",
+      "rows": "data.data.collections || data.data.docs"
+    },
+    "table": {
+      "columns": ["رقم المشروع", "اسم المشروع", "تكلفة المشروع", "كود الفرع", "اسم الفرع المنفذ", "المطبوع", "المباع", "(actions)"],
+      "cells": {
+        "رقم المشروع": "collection.projectNumber || collection.projectCode || —",
+        "اسم المشروع": "collection.projectName || —",
+        "تكلفة المشروع": "collection.projectCost.toLocaleString('ar-EG') || —",
+        "كود الفرع": "collection.branchCode || —",
+        "اسم الفرع المنفذ": "collection.executingBranchName || collection.branchName || —",
+        "المطبوع": "collection.printed ?? collection.المطبوع ?? —",
+        "المباع": "collection.sold ?? collection.المباع ?? —"
+      },
+      "actions": [
+        "البيان: updateCollection(id,{paymentButtons:[{buttonLabel:'البيان',buttonAction:'triggered'}]})",
+        "الأمر: updateCollection(id,{paymentButtons:[{buttonLabel:'الأمر',buttonAction:'triggered'}]})"
+      ]
+    },
+    "pagination": "Pagination shown when totalPages > 1"
+  },
+  "request_4": {
+    "route": "/booklet-sales",
+    "component": "src/components/pages/BookletSales/BookletSales.jsx",
+    "searchInputs": [
+      { "label": "اسم المشروع", "state": "projectNameInput" },
+      { "label": "رقم المشروع", "state": "projectNumberInput" }
+    ],
+    "searchProcessing": "committedSearch = [projectNumberInput.trim(), projectNameInput.trim()].join(' ')",
+    "upperTable": {
+      "source": "getBookletSales({ page, limit:10, search: committedSearch })",
+      "apiMapping": "contracts + companies -> toBookletSale",
+      "columns": ["رقم المشروع", "اسم المشروع", "تكلفة المشروع", "كود الفرع", "اسم الفرع المنفذ"],
+      "rowSelection": "click toggles selectedSale; selected row highlighted"
+    },
+    "lowerTable": {
+      "source": "getProjectPublications({ search: selectedSale.projectNumber, limit:1 }) -> candidateCompanies",
+      "columns": ["الكود", "اسم الشركة المرشحة", "تم الشراء", "طريقة دفع التأمين", "تعديل البيان"],
+      "rowCells": {
+        "الكود": "company.registrationNumber || 'ملتزم'",
+        "اسم الشركة المرشحة": "company.companyName || —",
+        "تم الشراء": "checkbox bound to company.purchased",
+        "طريقة دفع التأمين": "Input select over INSURANCE_PAYMENT_METHOD_VALUES",
+        "تعديل البيان": "button shows success toast"
+      },
+      "processing": [
+        "toggle purchased -> buildCandidateCompanyInlinePatchPayload(... field:'purchased')",
+        "change payment method -> validate against ['بدون','نقدي','شيك','تحويل بنكي']; reject invalid",
+        "payload sanitized by sanitizeCandidateCompany + sanitizeProjectPublicationPatchPayload",
+        "optimistic cache update with rollback on error"
+      ]
+    }
+  },
+  "request_5": {
+    "route": "/publication-memos",
+    "component": "src/components/pages/PublicationMemos/PublicationMemos.jsx",
+    "searchModel": {
+      "urlDriven": true,
+      "params": ["page", "projectName", "projectNumber"],
+      "inputs": ["projectName local state", "projectNumber local state"],
+      "onSearch": "setSearchParams(page=1 + non-empty filters)",
+      "onClear": "reset states and URL params to page=1"
+    },
+    "query": {
+      "api": "getPublicationMemos({ page, limit:10, projectName, projectNumber })",
+      "paramProcessing": "buildPublicationMemosQueryParams maps projectName to search when search missing, trims empty values",
+      "apiMapping": "procurements + companies -> toMemo"
+    },
+    "table": {
+      "columns": ["رقم المشروع", "اسم المشروع", "تكلفة المشروع", "الكود", "اسم الفرع المنفذ", "عسكري/مدني", "طباعة مذكرة النشر"],
+      "cells": {
+        "رقم المشروع": "memo.projectNumber || memo.projectCode || '-'",
+        "اسم المشروع": "memo.projectName || '-'",
+        "تكلفة المشروع": "memo.projectCost || memo.estimatedCost formatted ar-EG",
+        "الكود": "memo.branchCode || '-'",
+        "اسم الفرع المنفذ": "memo.executingBranchName || memo.branchName || '-'",
+        "عسكري/مدني": "memo.staffType || '-'"
+      },
+      "actionsColumn": {
+        "buttons": ["خطاب", "ش", "ب", "أ"],
+        "processing": "handleAction maps type to label and shows toast `${label} - ${memo.projectName}`"
+      }
+    },
+    "pagination": "URL-preserving page changes with existing projectName/projectNumber params retained"
+  }
+}

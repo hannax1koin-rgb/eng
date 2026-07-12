@@ -1,0 +1,328 @@
+[2m11:37:46 AM[22m [31m[1m[vite][22m[39m [31mInternal server error: D:\6-19-2026\Engineering-System-Frontend-main\src\components\common\DataTabel\DataTable.jsx: Unexpected token, expected "," (723:10)
+
+[0m [90m 721 |[31m             [33m<[31m[33m/[31m[33mbutton[31m[33m>[31m
+ [90m 722 |[31m           [33m<[31m[33m/[31m[33mdiv[31m[33m>[31m
+[31m[1m>[22m[31m[90m 723 |[31m           {[36mtypeof[31m onColumnVisibilityChange [33m===[31m [32m"function"[31m [33m?[31m (
+ [90m     |[31m           [31m[1m^[22m[31m
+ [90m 724 |[31m             [33m<[31m[33mColumnSelector[31m
+ [90m 725 |[31m               columns[33m=[31m{columns}
+ [90m 726 |[31m               columnVisibility[33m=[31m{columnVisibility}[0m[39m
+  Plugin: [35mvite:react-babel[39m
+  File: [36mD:/6-19-2026/Engineering-System-Frontend-main/src/components/common/DataTabel/DataTable.jsx[39m:723:10
+[33m  721 |              </button>
+  722 |            </div>
+  723 |            {typeof onColumnVisibilityChange === "function" ? (
+      |            ^
+  724 |              <ColumnSelector
+  725 |                columns={columns}[39m
+      at constructor (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:365:19)
+      at JSXParserMixin.raise (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:6616:19)
+      at JSXParserMixin.unexpected (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:6636:16)
+      at JSXParserMixin.expect (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:6916:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11678:14)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11348:23)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOpBaseRightExpr (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11003:34)
+      at JSXParserMixin.parseExprOpRightExpr (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10998:21)
+      at JSXParserMixin.parseExprOp (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10964:27)
+      at JSXParserMixin.parseExprOps (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10925:17)
+      at JSXParserMixin.parseMaybeConditional (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10848:21)
+      at JSXParserMixin.parseExpressionBase (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10801:23)
+      at D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10797:39
+      at JSXParserMixin.allowInAnd (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12443:12)
+      at JSXParserMixin.parseExpression (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10797:17)
+      at JSXParserMixin.jsxParseExpressionContainer (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4644:31)
+      at JSXParserMixin.jsxParseElementAt (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4723:36)
+      at JSXParserMixin.jsxParseElement (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4761:17)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4771:19)
+      at JSXParserMixin.parseExprSubscripts (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10848:21)
+      at D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:39
+      at JSXParserMixin.allowInAnd (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12443:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12510:17)
+      at JSXParserMixin.parseParenAndDistinguishExpression (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11692:28)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11348:23)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10848:21)
+      at JSXParserMixin.parseExpressionBase (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10801:23)
+      at D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10797:39
+      at JSXParserMixin.allowInAnd (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12438:16)
+      at JSXParserMixin.parseExpression (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10797:17)
+[2m12:37:47 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Procurements\Procurements.jsx: Unexpected keyword 'const'. (256:2)
+
+[0m [90m 254 |[31m         }[33m,[31m
+ [90m 255 |[31m   [90m// Fetch procurements[31m
+[31m[1m>[22m[31m[90m 256 |[31m   [36mconst[31m {
+ [90m     |[31m   [31m[1m^[22m[31m
+ [90m 257 |[31m     data[33m:[31m res[33m,[31m
+ [90m 258 |[31m     isLoading[33m,[31m
+ [90m 259 |[31m     refetch[33m,[31m[0m[39m
+  Plugin: [35mvite:react-babel[39m
+  File: [36mD:/6-19-2026/Engineering-System-Frontend-main/src/components/pages/Procurements/Procurements.jsx[39m:256:2
+[33m  263 |        getProcurements({
+  264 |          page: pageIndex + 1,
+  265 |          limit: pageSize,
+      |                         ^
+  266 |          search: globalFilter,
+  267 |          sortBy: sorting[0]?.id || "createdAt",[39m
+      at constructor (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:365:19)
+      at JSXParserMixin.raise (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:6616:19)
+      at JSXParserMixin.checkReservedWord (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12241:12)
+      at JSXParserMixin.parseObjectProperty (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11971:12)
+      at JSXParserMixin.parseObjPropValue (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11995:100)
+      at JSXParserMixin.parsePropertyDefinition (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11932:17)
+      at JSXParserMixin.parseObjectLike (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11849:21)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11356:23)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10848:21)
+      at D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:39
+      at JSXParserMixin.allowInAnd (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12443:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12510:17)
+      at JSXParserMixin.parseExprListItem (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12192:18)
+      at JSXParserMixin.parseExprList (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12167:22)
+      at JSXParserMixin.parseArrayLike (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12074:26)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11352:23)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10848:21)
+      at JSXParserMixin.parseFunctionBody (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12110:24)
+      at JSXParserMixin.parseArrowExpression (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12092:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11704:12)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11348:23)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10848:21)
+      at D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:39
+      at JSXParserMixin.allowInAnd (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12443:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12510:17)
+      at JSXParserMixin.parseExprListItem (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12192:18)
+      at JSXParserMixin.parseCallExpressionArguments (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11269:22)
+[2m12:37:48 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Procurements\Procurements.jsx: Unexpected keyword 'const'. (256:2)
+
+[0m [90m 254 |[31m         }[33m,[31m
+ [90m 255 |[31m   [90m// Fetch procurements[31m
+[31m[1m>[22m[31m[90m 256 |[31m   [36mconst[31m {
+ [90m     |[31m   [31m[1m^[22m[31m
+ [90m 257 |[31m     data[33m:[31m res[33m,[31m
+ [90m 258 |[31m     isLoading[33m,[31m
+ [90m 259 |[31m     refetch[33m,[31m[0m[39m
+  Plugin: [35mvite:react-babel[39m
+  File: [36mD:/6-19-2026/Engineering-System-Frontend-main/src/components/pages/Procurements/Procurements.jsx[39m:256:2
+[33m  263 |        getProcurements({
+  264 |          page: pageIndex + 1,
+  265 |          limit: pageSize,
+      |                         ^
+  266 |          search: globalFilter,
+  267 |          sortBy: sorting[0]?.id || "createdAt",[39m
+      at constructor (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:365:19)
+      at JSXParserMixin.raise (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:6616:19)
+      at JSXParserMixin.checkReservedWord (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12241:12)
+      at JSXParserMixin.parseObjectProperty (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11971:12)
+      at JSXParserMixin.parseObjPropValue (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11995:100)
+      at JSXParserMixin.parsePropertyDefinition (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11932:17)
+      at JSXParserMixin.parseObjectLike (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11849:21)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11356:23)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10848:21)
+      at D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:39
+      at JSXParserMixin.allowInAnd (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12443:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12510:17)
+      at JSXParserMixin.parseExprListItem (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12192:18)
+      at JSXParserMixin.parseExprList (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12167:22)
+      at JSXParserMixin.parseArrayLike (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12074:26)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11352:23)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10848:21)
+      at JSXParserMixin.parseFunctionBody (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12110:24)
+      at JSXParserMixin.parseArrowExpression (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12092:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11704:12)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11348:23)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10848:21)
+      at D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:39
+      at JSXParserMixin.allowInAnd (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12443:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12510:17)
+      at JSXParserMixin.parseExprListItem (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12192:18)
+      at JSXParserMixin.parseCallExpressionArguments (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11269:22)
+[2m12:39:04 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Procurements\Procurements.jsx: Unexpected keyword 'const'. (256:2)
+
+[0m [90m 254 |[31m         }[33m,[31m
+ [90m 255 |[31m   [90m// Fetch procurements[31m
+[31m[1m>[22m[31m[90m 256 |[31m   [36mconst[31m {
+ [90m     |[31m   [31m[1m^[22m[31m
+ [90m 257 |[31m     data[33m:[31m res[33m,[31m
+ [90m 258 |[31m     isLoading[33m,[31m
+ [90m 259 |[31m     refetch[33m,[31m[0m[39m
+  Plugin: [35mvite:react-babel[39m
+  File: [36mD:/6-19-2026/Engineering-System-Frontend-main/src/components/pages/Procurements/Procurements.jsx[39m:256:2
+[33m  263 |        getProcurements({
+  264 |          page: pageIndex + 1,
+  265 |          limit: pageSize,
+      |                         ^
+  266 |          search: globalFilter,
+  267 |          sortBy: sorting[0]?.id || "createdAt",[39m
+      at constructor (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:365:19)
+      at JSXParserMixin.raise (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:6616:19)
+      at JSXParserMixin.checkReservedWord (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12241:12)
+      at JSXParserMixin.parseObjectProperty (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11971:12)
+      at JSXParserMixin.parseObjPropValue (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11995:100)
+      at JSXParserMixin.parsePropertyDefinition (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11932:17)
+      at JSXParserMixin.parseObjectLike (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11849:21)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11356:23)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10848:21)
+      at D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:39
+      at JSXParserMixin.allowInAnd (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12443:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12510:17)
+      at JSXParserMixin.parseExprListItem (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12192:18)
+      at JSXParserMixin.parseExprList (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12167:22)
+      at JSXParserMixin.parseArrayLike (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12074:26)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11352:23)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10848:21)
+      at JSXParserMixin.parseFunctionBody (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12110:24)
+      at JSXParserMixin.parseArrowExpression (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12092:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11704:12)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11348:23)
+      at JSXParserMixin.parseExprAtom (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10848:21)
+      at D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:39
+      at JSXParserMixin.allowInAnd (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12443:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:10817:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12510:17)
+      at JSXParserMixin.parseExprListItem (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:12192:18)
+      at JSXParserMixin.parseCallExpressionArguments (D:\6-19-2026\Engineering-System-Frontend-main\node_modules\@babel\parser\lib\index.js:11269:22)
+[2m9:23:22 AM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "../../../hooks/useAuth" from "src/components/pages/ManagementDirector/tabs/DirectorHomeTab.jsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mD:/6-19-2026/Engineering-System-Frontend-main/src/components/pages/ManagementDirector/tabs/DirectorHomeTab.jsx[39m:24:24
+[33m  24 |  import { getLastOrganizationalUnitName } from "../../../../utils/organizationalUnitDisplay";
+  25 |  import { translateError } from "../../../../utils/errorTranslator";
+  26 |  import { useAuth } from "../../../hooks/useAuth";
+     |                           ^
+  27 |  import { getUrgentStarColorClass } from "../../../../constants/urgentStarConstants";
+  28 |  const DISBURSED_SUB_UNIT = "تم الصرف";[39m
+      at TransformPluginContext._formatLog (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:28999:43)
+      at TransformPluginContext.error (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:28996:14)
+      at normalizeUrl (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:27119:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:27177:32
+      at async Promise.all (index 16)
+      at async TransformPluginContext.transform (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:27145:4)
+      at async EnvironmentPluginContainer.transform (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:28797:14)
+      at async loadAndTransform (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:22670:26)
+      at async viteTransformMiddleware (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:24542:20)
+[2m9:23:22 AM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "../../../hooks/useAuth" from "src/components/pages/ManagementDirector/tabs/DirectorHomeTab.jsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mD:/6-19-2026/Engineering-System-Frontend-main/src/components/pages/ManagementDirector/tabs/DirectorHomeTab.jsx[39m:24:24
+[33m  24 |  import { getLastOrganizationalUnitName } from "../../../../utils/organizationalUnitDisplay";
+  25 |  import { translateError } from "../../../../utils/errorTranslator";
+  26 |  import { useAuth } from "../../../hooks/useAuth";
+     |                           ^
+  27 |  import { getUrgentStarColorClass } from "../../../../constants/urgentStarConstants";
+  28 |  const DISBURSED_SUB_UNIT = "تم الصرف";[39m
+      at TransformPluginContext._formatLog (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:28999:43)
+      at TransformPluginContext.error (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:28996:14)
+      at normalizeUrl (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:27119:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:27177:32
+      at async Promise.all (index 16)
+      at async TransformPluginContext.transform (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:27145:4)
+      at async EnvironmentPluginContainer.transform (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:28797:14)
+      at async loadAndTransform (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:22670:26)
+      at async viteTransformMiddleware (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/vite/dist/node/chunks/config.js:24542:20)
+[2m2:55:51 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: Cannot find module 'D:\6-19-2026\Engineering-System-Frontend-main\node_modules\vite\dist\node\chunks\dist.js' imported from D:\6-19-2026\Engineering-System-Frontend-main\node_modules\vite\dist\node\chunks\config.js[39m
+      at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:991:11)
+      at nextResolve (node:internal/modules/esm/hooks:785:28)
+      at o (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/@tailwindcss/node/dist/esm-cache.loader.mjs:1:69)
+      at nextResolve (node:internal/modules/esm/hooks:785:28)
+      at AsyncLoaderHooksOnLoaderHookWorker.resolve (node:internal/modules/esm/hooks:269:30)
+      at MessagePort.handleMessage (node:internal/modules/esm/worker:251:24)
+      at [nodejs.internal.kHybridDispatch] (node:internal/event_target:843:20)
+      at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+[2m2:02:22 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: Cannot find module 'D:\6-19-2026\Engineering-System-Frontend-main\node_modules\vite\dist\node\chunks\dist.js' imported from D:\6-19-2026\Engineering-System-Frontend-main\node_modules\vite\dist\node\chunks\config.js[39m
+      at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:991:11)
+      at nextResolve (node:internal/modules/esm/hooks:785:28)
+      at o (file:///D:/6-19-2026/Engineering-System-Frontend-main/node_modules/@tailwindcss/node/dist/esm-cache.loader.mjs:1:69)
+      at nextResolve (node:internal/modules/esm/hooks:785:28)
+      at AsyncLoaderHooksOnLoaderHookWorker.resolve (node:internal/modules/esm/hooks:269:30)
+      at MessagePort.handleMessage (node:internal/modules/esm/worker:251:24)
+      at [nodejs.internal.kHybridDispatch] (node:internal/event_target:843:20)
+      at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)

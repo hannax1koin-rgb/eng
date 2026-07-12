@@ -1,0 +1,33 @@
+﻿D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\AuthenticationRequests\AuthenticationRequests.jsx:307: const isDisbursed = Boolean(
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\AuthenticationRequests\AuthenticationRequests.jsx:308: row.original?.isDisbursed ||
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\AuthenticationRequests\AuthenticationRequests.jsx:328: disabled: isDisbursed,
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\AuthenticationRequests\AuthenticationRequests.jsx:340: disabled: isDisbursed || disbursementMutation.isPending,
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\AuthenticationRequests\SpecificAuthenticationRequest.jsx:421: const isDisbursed = Boolean(
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\AuthenticationRequests\SpecificAuthenticationRequest.jsx:422: data?.isDisbursed ||
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\AuthenticationRequests\SpecificAuthenticationRequest.jsx:426: return isDisbursed ? "تم الصرف" : "لم يتم الصرف";
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\EmployeeTaskDetail\EmployeeTaskDetail.jsx:126: isDisbursed: "تم الصرف", disbursedAt: "تاريخ الصرف",
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\EmployeeTaskDetail\EmployeeTaskDetail.jsx:135: if (key === "mainCompletion" || key === "subCompletion" || key === "isRestudy" || key === "isContracted" || key === "mainCompletion" || key === "isDisbursed") {
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\ExtractAdvances\ExtractAdvancesPage.jsx:262: const isDisbursed = Boolean(
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\ExtractAdvances\ExtractAdvancesPage.jsx:263: row.original?.isDisbursed ||
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\ExtractAdvances\ExtractAdvancesPage.jsx:282: disabled: isDisbursed,
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\ExtractAdvances\ExtractAdvancesPage.jsx:293: disabled: isDisbursed || disbursementMutation.isPending,
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Home\tabs\MaterialsCompanies.jsx:102: const isDisbursed = SETTLED_EXTRACT_STATUSES.includes(ex.status);
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Home\tabs\MaterialsCompanies.jsx:103: if (!isDisbursed) return;
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Home\tabs\MaterialsProjects.jsx:98: const isDisbursed = SETTLED_EXTRACT_STATUSES.includes(ex.status);
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Home\tabs\MaterialsProjects.jsx:99: if (!isDisbursed) return;
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\ManagementDirector\tabs\DirectorHomeTab.jsx:26: row?.isDisbursed ||
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\ManagementDirector\tabs\DirectorHomeTab.jsx:120: const isDisbursed = isDisbursedRow(row);
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\ManagementDirector\tabs\DirectorHomeTab.jsx:124: !isDisbursed &&
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\ManagementDirector\tabs\DirectorHomeTab.jsx:133: : isDisbursed
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Procurements\Procurements.jsx:218: const isDisbursed = Boolean(
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Procurements\Procurements.jsx:220: row.original?.isDisbursed ||
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Procurements\Procurements.jsx:239: label: isDisbursed ? "تم الصرف ✓" : "تسوية الصرف",
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Procurements\Procurements.jsx:241: if (isDisbursed) {
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Procurements\Procurements.jsx:248: disabled: isDisbursed,
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Subprocurements\Procurements.jsx:224: const isDisbursed = Boolean(
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Subprocurements\Procurements.jsx:225: row.original?.isDisbursed ||
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Subprocurements\Procurements.jsx:236: editUrl={isDisbursed ? undefined : `/subprocurements/update/${row.original._id}`}
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Subprocurements\Procurements.jsx:274: label: isDisbursed ? "تم الصرف ✓" : "تسوية الصرف",
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Subprocurements\Procurements.jsx:276: if (isDisbursed) {
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Subprocurements\Procurements.jsx:283: disabled: isDisbursed,
+D:\6-19-2026\Engineering-System-Frontend-main\src\components\pages\Subprocurements\Procurements.jsx:291: disabled: isDisbursed,

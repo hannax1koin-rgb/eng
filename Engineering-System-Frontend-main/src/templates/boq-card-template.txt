@@ -1,0 +1,23 @@
+الكارت (Template تجريبي)
+
+بيانات أساسية:
+- رقم المقايسة: {{boqNumber}}
+- اسم المقايسة: {{boqName}}
+- المشروع: {{projectName}} ({{projectCode}})
+- الشركة: {{companyName}}
+
+بيانات مالية:
+- إجمالي قيمة المقايسة: {{originalTotal}}
+- إجمالي مراجعة الإدارة: {{managementTotal}}
+- إجمالي مراجعة الاستشاري: {{consultantTotal}}
+- نسبة التجاوز (مراجعة/أصلي): {{overallOverrunPercent}}
+
+بيانات المشروع:
+- المدة (شهور): {{durationMonths}}
+- المسطح: {{area}}
+- سعر المتر المسطح: {{squareMeterPrice}}
+- سعر الحديد: {{steelPrice}}
+- سعر الاسمنت: {{cementPrice}}
+
+ملاحظة:
+هذا ملف Template نصّي. عدّل النص أو أضف/احذف سطور، ثم استخدم "طباعة الكارت" لإخراج PDF بنفس المحتوى.

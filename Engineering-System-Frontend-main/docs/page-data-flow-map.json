@@ -1,0 +1,577 @@
+{
+  "meta": {
+    "createdBy": "GPT-5.3-Codex",
+    "createdAt": "2026-04-11",
+    "description": "Exhaustive UI/data mapping for specified pages, including static/dynamic elements, data sources, and processing rules inferred from frontend implementation."
+  },
+  "pages": [
+    {
+      "route": "/guarantee-letters/register",
+      "component": "RegisterGuaranteeLettersPage",
+      "sourceFiles": [
+        "src/components/pages/GuaranteeLetters/RegisterGuaranteeLettersPage.jsx",
+        "src/components/pages/GuaranteeLetters/registerReadHelpers.js",
+        "src/api/guaranteeLettersAPI.js"
+      ],
+      "tabs": [
+        {
+          "id": "search_mode_by_number",
+          "label": "ابحث برقم المشروع",
+          "type": "radio-tab",
+          "stateBinding": "searchMode === 'by_number'",
+          "default": true,
+          "dataSource": "local component state",
+          "processing": "setSearchMode('by_number')"
+        },
+        {
+          "id": "search_mode_by_name",
+          "label": "ابحث باسم المشروع",
+          "type": "radio-tab",
+          "stateBinding": "searchMode === 'by_name'",
+          "default": false,
+          "dataSource": "local component state",
+          "processing": "setSearchMode('by_name')"
+        }
+      ],
+      "staticElements": [
+        { "id": "module_code", "type": "badge", "text": "TRDD_UF" },
+        { "id": "program_code", "type": "badge", "text": "20252028" },
+        { "id": "page_title", "type": "heading", "text": "تسجيل خطابات الضمان" },
+        { "id": "department_btn", "type": "button", "text": "قسم العقود", "interactive": false },
+        { "id": "sub_department_btn", "type": "button", "text": "اجراثات التعاقد /قسم العقود", "interactive": false }
+      ],
+      "queries": [
+        {
+          "id": "guarantee_letters_query",
+          "trigger": "when committed.projectCode exists",
+          "reactQuery": {
+            "queryKey": ["guaranteeLetters", "committed"],
+            "enabled": true
+          },
+          "api": {
+            "function": "getGuaranteeLettersByProject",
+            "request": {
+              "method": "GET",
+              "url": "/guarantee-letters",
+              "params": {
+                "project_id": "normalized project code",
+                "projectCode": "normalized project code"
+              }
+            }
+          },
+          "responseNormalization": {
+            "function": "normalizeGuaranteeLetters",
+            "fieldRules": [
+              "Object guard via readObject",
+              "String fallback trimming via readText",
+              "Booleans coerced with !! for expired/isActive"
+            ]
+          }
+        }
+      ],
+      "formsAndFields": [
+        {
+          "section": "search_panel",
+          "fields": [
+            {
+              "id": "projectNumberInput",
+              "label": "رقم المشروع",
+              "type": "text",
+              "dynamic": true,
+              "valueSource": "component state projectNumberInput",
+              "processing": [
+                "onChange => setProjectNumberInput",
+                "on Enter => handleSearch",
+                "handleSearch trims value before commit"
+              ]
+            },
+            {
+              "id": "fiscalYear",
+              "label": "العام المالي",
+              "type": "select",
+              "dynamic": true,
+              "options": [
+                { "value": "2022/2023", "label": "٢٠٢٣/٢٠٢٢" },
+                { "value": "2023/2024", "label": "٢٠٢٤/٢٠٢٣" },
+                { "value": "2024/2025", "label": "٢٠٢٥/٢٠٢٤" }
+              ],
+              "defaultValue": "2022/2023",
+              "valueSource": "component state fiscalYear",
+              "processing": "setFiscalYear"
+            }
+          ],
+          "actions": [
+            {
+              "id": "search_btn",
+              "label": "بحث",
+              "processing": "if projectNumberInput.trim() exists => setCommitted({projectCode,fiscalYear})"
+            },
+            {
+              "id": "clear_btn",
+              "label": "مسح",
+              "processing": "setProjectNumberInput(''); setCommitted(null)"
+            }
+          ]
+        },
+        {
+          "section": "project_summary",
+          "visibility": "committed && !isLoading && !error",
+          "fields": [
+            { "label": "رقم المشروع", "value": "firstLetter.projectCode || committed.projectCode", "dynamic": true },
+            { "label": "نوع المشروع", "value": "firstLetter.projectType || '-'", "dynamic": true },
+            { "label": "وصف المشروع", "value": "firstLetter.projectDescription || '-'", "dynamic": true },
+            { "label": "قيمة المشروع", "value": "firstLetter.projectValue || '-'", "dynamic": true },
+            { "label": "الشركة", "value": "firstLetter.companyName || '-'", "dynamic": true }
+          ]
+        },
+        {
+          "section": "guarantee_letter_editor",
+          "stateObject": "guaranteeData",
+          "population": "useEffect maps firstLetter into guaranteeData with fallbacks",
+          "fields": [
+            { "id": "requestNumber", "label": "رقم خطاب الضمان", "type": "text", "dynamic": true },
+            { "id": "issueDate", "label": "تاريخ خطاب الضمان", "type": "date", "dynamic": true },
+            { "id": "expiryDate", "label": "تاريخ انتهاء الضمان", "type": "date", "dynamic": true },
+            { "id": "renewalDate", "label": "تاريخ التجديد", "type": "date", "dynamic": true },
+            { "id": "amount", "label": "قيمة خطاب الضمان", "type": "text", "dynamic": true },
+            { "id": "type", "label": "نوع الخطاب", "type": "text", "dynamic": true },
+            { "id": "bank", "label": "البند", "type": "text", "dynamic": true },
+            { "id": "entity", "label": "الجهة", "type": "text", "dynamic": true },
+            { "id": "entity_duplicate_binding", "label": "مؤشر الأنتهاء", "type": "text", "dynamic": true, "note": "Bound to guaranteeData.entity and writes back to entity." },
+            { "id": "notes", "label": "ملاحظات", "type": "text", "dynamic": true },
+            { "id": "expired", "label": "مؤسر الانتهاء / انتهى", "type": "checkbox", "dynamic": true },
+            { "id": "renewalStartDate", "label": "فترة التجديد من", "type": "date", "dynamic": true },
+            { "id": "renewalEndDate", "label": "فترة التجديد إلى", "type": "date", "dynamic": true }
+          ],
+          "derivedReadOnly": [
+            { "label": "عدد الخطابات", "value": "letters.length" }
+          ],
+          "processing": "All editable fields call handleFieldChange(field, value); no persistence API call is currently wired on this screen."
+        }
+      ],
+      "tables": [
+        {
+          "id": "deduction_items_table",
+          "dataSource": "letters (normalized guarantee letters array)",
+          "emptyState": "لا توجد بيانات",
+          "columns": [
+            { "header": "بند الخصم", "binding": "item.itemNumber || '-'", "dynamic": true },
+            { "header": "وصف البند", "binding": "item.description || '-'", "dynamic": true },
+            { "header": "اظهار", "binding": "checkbox checked=!!item.isActive", "dynamic": true, "editable": false }
+          ],
+          "rowKey": "item.id || item._id || `${item.itemNumber}-${item.description}`"
+        }
+      ],
+      "reportButtons": [
+        "تقرير الادارة المركزية",
+        "تقرير الادارة المركزية (٢)",
+        "تقرير الجهات الاخرى",
+        "تسجيل بنك جديد",
+        "تجديد خطاب ضمان",
+        "تقرير مشروع/شركة",
+        "تجديد خطابات خلال فترة"
+      ],
+      "states": {
+        "preSearch": "message: أدخل رقم المشروع للبحث",
+        "loading": "<Loading />",
+        "error": "generic + API message"
+      }
+    },
+    {
+      "route": "/guarantee-letters/claims-tracking",
+      "component": "ClaimsTrackingPage",
+      "sourceFiles": [
+        "src/components/pages/GuaranteeLetters/ClaimsTrackingPage.jsx",
+        "src/components/pages/GuaranteeLetters/claimsTrackingPatchHelpers.js",
+        "src/api/guaranteeLettersAPI.js"
+      ],
+      "staticElements": [
+        { "id": "module_code", "type": "badge", "text": "TRDD_UF" },
+        { "id": "program_code", "type": "badge", "text": "20252028" },
+        { "id": "page_title", "type": "heading", "text": "متابعة دخول وخروج المستخلصات" },
+        { "id": "department_btn", "type": "button", "text": "قسم العقود", "interactive": false },
+        { "id": "sub_department_btn", "type": "button", "text": "اجراثات التعاقد /قسم العقود", "interactive": false }
+      ],
+      "queries": [
+        {
+          "id": "claims_query",
+          "reactQuery": {
+            "queryKey": ["claims", "committed.projectCode"],
+            "enabled": "!!committed.projectCode",
+            "keepPreviousData": true
+          },
+          "api": {
+            "function": "getClaimsByProject",
+            "request": {
+              "method": "GET",
+              "url": "/claims",
+              "params": { "project_id": "committed.projectCode (hardcoded default 20252028)" }
+            }
+          },
+          "rowMergeLogic": "maps multiple backend aliases into one row model (claimNumber/extractNumber, etc.)"
+        }
+      ],
+      "mutations": [
+        {
+          "id": "save_claim_inline",
+          "chooseApi": "payload._id ? updateClaim : createClaim",
+          "request": [
+            { "method": "PATCH", "url": "/claims/:id" },
+            { "method": "POST", "url": "/claims" }
+          ],
+          "preValidation": "buildClaimInlinePatchPayload validates archive/exit date format as ISO yyyy-mm-dd via parseInlinePatchDate",
+          "postSuccess": "invalidate ['claims', committed.projectCode]"
+        }
+      ],
+      "formsAndFields": [
+        {
+          "section": "project_info_readonly",
+          "fields": [
+            "رقم المشروع",
+            "الكود المكون",
+            "وصف المشروع",
+            "الشركة",
+            "القيمة الراسية",
+            "مدة المشروع",
+            "تاريخ البث المالي",
+            "تاريخ استلام الموقع"
+          ],
+          "allReadOnly": true,
+          "currentValueBinding": "empty string literal for each field"
+        }
+      ],
+      "tables": [
+        {
+          "id": "claims_table",
+          "dataSource": "merged array",
+          "emptyState": "لا توجد بيانات",
+          "columns": [
+            { "header": "رقم مستخلص", "binding": "claim.extractNumber || '-'" },
+            { "header": "تاريخ الورود بالارشيف", "binding": "input[type=date] defaultValue=archiveReceiptDate", "editable": true, "saveEvent": "onBlur" },
+            { "header": "تاريخ المتابعة الاستيفاء", "binding": "d(followupCompletionDate)", "processing": "toLocaleDateString('ar-EG') or '-'" },
+            { "header": "نوع المستخلص", "binding": "claim.claimType || '-'" },
+            { "header": "الكود", "binding": "claim.code || '-'" },
+            { "header": "الموظف المسئول", "binding": "claim.employeeName || '-'" },
+            { "header": "الفرع المسئول", "binding": "claim.branchName || '-'" },
+            { "header": "تاريخ المستخلص", "binding": "d(claimDate)" },
+            { "header": "قيمة المستخلص", "binding": "claim.claimValue || '-'" },
+            { "header": "المستحق صرفه", "binding": "claim.disbursementDue || '-'" },
+            { "header": "تاريخ خروج", "binding": "input[type=date] defaultValue=exitDate", "editable": true, "saveEvent": "onBlur" },
+            { "header": "ملاحظات الاستيفاء", "binding": "input[type=text] defaultValue=completionNotes", "editable": true, "saveEvent": "onBlur" }
+          ],
+          "rowKey": "claim.extractId"
+        }
+      ],
+      "actions": [
+        {
+          "id": "print_report",
+          "label": "طباعة التقرير",
+          "processing": "window.print()"
+        }
+      ],
+      "states": {
+        "loading": "<Loading />",
+        "error": "حدث خطأ أثناء تحميل البيانات"
+      }
+    },
+    {
+      "route": "/guarantee-letters/reports",
+      "component": "GuaranteeReportsPage",
+      "sourceFiles": [
+        "src/components/pages/GuaranteeLetters/GuaranteeReportsPage.jsx",
+        "src/api/guaranteeLettersAPI.js",
+        "src/api/projectApi.js"
+      ],
+      "staticElements": [
+        { "id": "module_code", "type": "badge", "text": "TRDD_UF" },
+        { "id": "program_code", "type": "badge", "text": "20252028" },
+        { "id": "page_title", "type": "heading", "text": "التقارير" },
+        { "id": "department_btn", "type": "button", "text": "قسم العقود", "interactive": false },
+        { "id": "sub_department_btn", "type": "button", "text": "اجراثات التعاقد /قسم العقود", "interactive": false }
+      ],
+      "queries": [
+        {
+          "id": "guarantee_query_by_number",
+          "enabledCondition": "committedSearch.mode === 'by_number' && term exists",
+          "api": {
+            "function": "getGuaranteeLettersByProject",
+            "request": { "method": "GET", "url": "/guarantee-letters" }
+          },
+          "resultRead": "letters = guaranteeQuery.data?.data?.guaranteeLetters || guaranteeQuery.data?.data || []"
+        },
+        {
+          "id": "project_query_by_name",
+          "enabledCondition": "committedSearch.mode === 'by_name' && term exists",
+          "api": {
+            "function": "getProjects",
+            "request": { "method": "GET", "url": "/projects", "params": { "page": 1, "limit": 10, "search": "term" } }
+          },
+          "resultRead": "projects = projectQuery.data?.data?.docs || projectQuery.data?.docs || projectQuery.data?.data || []"
+        }
+      ],
+      "formsAndFields": [
+        {
+          "section": "search",
+          "fields": [
+            { "id": "searchTerm", "label": "كود المشروع/اسم المشروع", "binding": "searchTerm state", "dynamic": true },
+            { "id": "searchMode", "label": "نوع البحث", "type": "radio", "options": ["كود المشروع", "اسم المشروع"], "dynamic": true }
+          ],
+          "actions": [
+            { "label": "بحث", "processing": "commit trimmed searchTerm to committedSearch" },
+            { "label": "مسح", "processing": "resets search + all derived display fields + dates + committedSearch" }
+          ],
+          "derivedLabels": {
+            "searchLabel": "searchMode === by_number ? كود المشروع : اسم المشروع",
+            "searchPlaceholder": "changes with mode"
+          }
+        },
+        {
+          "section": "project_result_fields",
+          "autoPopulation": "useEffect after query returns",
+          "fields": [
+            { "label": "كود المشروع الرئيسى", "binding": "projectCode", "readOnly": true },
+            { "label": "اسم المشروع", "binding": "projectName", "readOnly": true },
+            { "label": "كود الشركة", "binding": "companyCode", "readOnly": true },
+            { "label": "اسم الشركة", "binding": "companyName", "readOnly": true },
+            { "label": "الموظف", "binding": "employeeCode", "readOnly": false },
+            { "label": "اسم الموظف", "binding": "employeeName", "readOnly": false }
+          ],
+          "logic": [
+            "by_number => fill from first guarantee letter",
+            "by_name => fill from first project and clear employeeName"
+          ]
+        }
+      ],
+      "buttons": [
+        "طباعة التقرير ككل",
+        "طباعة التقرير ككل بمشروع",
+        "طباعة تقرير بالشركات",
+        "طباعة التقرير المتأخر",
+        "طباعة التقرير ككل متأخر",
+        "طباعة المتأخرات من المستخلصات",
+        "طباعة التقارير التي تم خروجها",
+        "طباعة التقرير مشروع - تم خروجهم",
+        "طباعة المستخلصات التي تم خروجها"
+      ],
+      "states": {
+        "loading": "global loading if either query isLoading",
+        "error": "displays server message if available"
+      }
+    },
+    {
+      "route": "/maintenance-reports",
+      "component": "MaintenanceReports",
+      "sourceFiles": [
+        "src/components/pages/Maintenance/MaintenanceReports.jsx",
+        "src/hooks/useMaintenanceReports.js",
+        "src/api/maintenanceReportsAPI.js",
+        "src/api/maintenanceReportsPayload.js"
+      ],
+      "staticElements": [
+        { "id": "module_code", "type": "badge", "text": "TRDD_UF" },
+        { "id": "program_code", "type": "badge", "text": "20252028" },
+        { "id": "page_title", "type": "heading", "text": "بيان بالمتوقف تحصيله في قسم الصيانة حتي تاريخ" },
+        { "id": "department_btn", "type": "button", "text": "قسم العقود", "interactive": false },
+        { "id": "sub_department_btn", "type": "button", "text": "اجراثات التعاقد /قسم العقود", "interactive": false }
+      ],
+      "queries": [
+        {
+          "id": "maintenance_reports_list",
+          "hook": "useMaintenanceReports",
+          "queryKey": ["maintenanceReports", 1, 1000, "committedSearch", "", "filters"],
+          "api": {
+            "function": "getMaintenanceReports",
+            "request": {
+              "method": "GET",
+              "url": "/extract-advances",
+              "paramsBuilder": "buildMaintenanceReportsListParams",
+              "serializedFilters": "JSON string via serializeMaintenanceReportFilters"
+            },
+            "responseTransform": [
+              "unwrapExtracts from data.extractAdvances/docs variants",
+              "toMaintenanceReport projects only {_id, project, status, notes, createdAt}"
+            ]
+          }
+        }
+      ],
+      "table": {
+        "component": "DataTable",
+        "dataPipeline": {
+          "localReports": "localReportsRes?.data?.docs || []",
+          "mergedData": "maps expected UI columns from report object; then applies client columnFilters with substring include match"
+        },
+        "columns": [
+          { "id": "projectNumber", "header": "رقم المشروع", "binding": "row.projectNumber", "filterType": "text" },
+          { "id": "company", "header": "الشركة", "binding": "row.company", "filterType": "text" },
+          { "id": "projectName", "header": "بيان المشروع", "binding": "row.projectName", "filterType": "text" },
+          { "id": "disbursedAmount", "header": "المبلغ المنصرف", "binding": "formatAmount(number) => locale ar-EG + ج.م. else —", "filterType": "number" },
+          { "id": "fromDate", "header": "من", "binding": "formatDate => ar-EG or —", "filterType": "dateRange" },
+          { "id": "toDate", "header": "إلى", "binding": "formatDate => ar-EG or —", "filterType": "dateRange" },
+          { "id": "projectLocations", "header": "الأماكن المشاريع", "binding": "row.projectLocations", "filterType": "text" },
+          { "id": "isStopped", "header": "متوقف", "binding": "boolean ? متوقف : نشط", "filterType": "text" },
+          { "id": "hallReceiptDate", "header": "تاريخ استلم في الصالة", "binding": "formatDate", "filterType": "dateRange" },
+          {
+            "id": "actions",
+            "header": "الإجراءات",
+            "cells": [
+              { "type": "link_button", "title": "عرض التفاصيل", "to": "/maintenance-reports/create?id={sourceId}" },
+              { "type": "link_button", "title": "تعديل", "to": "/maintenance-reports/create?id={sourceId}" }
+            ]
+          }
+        ]
+      },
+      "controls": [
+        {
+          "id": "add_report",
+          "label": "إضافة تقرير",
+          "visibility": "permission gate via <Can any=['maintenance-reports:create','collections:create']>",
+          "action": "navigate /maintenance-reports/create"
+        },
+        {
+          "id": "export_excel",
+          "label": "تحميل Excel",
+          "processing": [
+            "collect active columnFilters into object",
+            "POST /maintenance-reports/export with buildMaintenanceReportsExportPayload({search,filters})",
+            "responseType blob",
+            "saveAs filename maintenance_reports_YYYY-MM-DD.xlsx"
+          ]
+        },
+        {
+          "id": "global_search",
+          "label": "بحث برقم المشروع أو اسم المشروع أو الشركة",
+          "event": "on Enter commit trimmed searchInput"
+        }
+      ],
+      "states": {
+        "loading": "<Loading />",
+        "error": "حدث خطأ أثناء تحميل تقارير الصيانة"
+      }
+    },
+    {
+      "route": "/maintenance-reports/create",
+      "component": "CreateMaintenanceReportForm",
+      "sourceFiles": [
+        "src/components/pages/Maintenance/CreateMaintenanceReportForm.jsx",
+        "src/components/pages/Maintenance/createMaintenanceReportValidation.js",
+        "src/hooks/useMaintenanceReports.js",
+        "src/api/projectApi.js"
+      ],
+      "modeDetection": {
+        "idParam": "searchParams.get('id')",
+        "isEdit": "Boolean(id)"
+      },
+      "staticElements": [
+        { "id": "module_code", "type": "badge", "text": "TRDD_UF" },
+        { "id": "program_code", "type": "badge", "text": "20252028" },
+        { "id": "page_title", "type": "heading", "text": "إضافة تقرير صيانة" },
+        { "id": "department_btn", "type": "button", "text": "قسم العقود", "interactive": false },
+        { "id": "sub_department_btn", "type": "button", "text": "اجراثات التعاقد /قسم العقود", "interactive": false }
+      ],
+      "queries": [
+        {
+          "id": "projects_query",
+          "reactQuery": { "queryKey": ["projects"] },
+          "api": { "function": "getProjects", "request": { "method": "GET", "url": "/projects" } },
+          "usage": "select options + autofill source"
+        },
+        {
+          "id": "report_by_id_query",
+          "hook": "useMaintenanceReport(id)",
+          "enabled": "Boolean(id)",
+          "api": { "function": "getMaintenanceReportById", "request": { "method": "GET", "url": "/extract-advances/:id" } },
+          "usage": "baseData for edit mode"
+        }
+      ],
+      "mutations": [
+        {
+          "id": "create_report",
+          "hook": "useCreateMaintenanceReport",
+          "api": { "method": "POST", "url": "/extract-advances" }
+        },
+        {
+          "id": "update_report",
+          "hook": "useUpdateMaintenanceReport",
+          "api": { "method": "PUT", "url": "/extract-advances/:id" }
+        }
+      ],
+      "formModel": {
+        "base": "baseData from existing report or initialState",
+        "overlay": "formData = { ...baseData, ...draft }",
+        "validation": "validateMaintenanceReportForm"
+      },
+      "fields": [
+        {
+          "id": "selectedProjectCode",
+          "label": "اختيار المشروع *",
+          "type": "select",
+          "optionsSource": "projects query (name/projectName + code/projectCode)",
+          "processing": [
+            "update draft.selectedProjectCode",
+            "run onProjectChange(projectCode)",
+            "getProjectAutofillData validates selected project",
+            "autofill draft fields with fallback priorities"
+          ]
+        },
+        { "id": "projectNumber", "label": "رقم المشروع *", "type": "text", "required": true, "validation": "non-empty trimmed" },
+        { "id": "company", "label": "الشركة", "type": "text" },
+        { "id": "projectName", "label": "بيان / اسم المشروع *", "type": "text", "required": true, "validation": "non-empty trimmed" },
+        { "id": "disbursedAmount", "label": "المبلغ المنصرف", "type": "number", "readOnly": true, "source": "autofill contractValue/estimatedCost" },
+        { "id": "fromDate", "label": "من", "type": "date", "readOnly": true, "source": "autofill startDate/actualStartDate" },
+        { "id": "toDate", "label": "إلى", "type": "date", "readOnly": true, "validation": "must be >= fromDate when both exist" },
+        { "id": "projectLocations", "label": "مواقع / أماكن المشاريع", "type": "textarea", "readOnly": true, "source": "autofill location/branch" },
+        {
+          "id": "isStopped",
+          "label": "متوقف",
+          "type": "checkbox",
+          "processing": "if unchecked clears stoppedNote"
+        },
+        {
+          "id": "stoppedNote",
+          "label": "سبب الإيقاف *",
+          "type": "text",
+          "conditional": "shown only when isStopped true",
+          "validation": "required when isStopped true"
+        },
+        { "id": "hallReceiptDate", "label": "تاريخ الاستلام في الصالة", "type": "date", "readOnly": true, "source": "autofill cardReceiptDate" }
+      ],
+      "submitFlow": {
+        "prechecks": [
+          "preventDefault",
+          "validate form",
+          "show first validation error via toast.error"
+        ],
+        "payloadTransform": {
+          "disbursedAmount": "Number(formData.disbursedAmount || 0)",
+          "hallReceiptDate": "hallReceiptDate || null"
+        },
+        "success": [
+          "toast.success",
+          "queryClient.invalidateQueries(['maintenanceReports'])",
+          "navigate('/maintenance-reports')"
+        ],
+        "error": "toast.error(server message or generic)"
+      },
+      "buttons": [
+        {
+          "id": "save",
+          "label": "حفظ",
+          "disabledWhen": [
+            "createMutation.isPending",
+            "updateMutation.isPending",
+            "!formData.projectNumber.trim()",
+            "!formData.projectName.trim()"
+          ]
+        },
+        {
+          "id": "cancel",
+          "label": "إلغاء",
+          "action": "navigate('/maintenance-reports')"
+        }
+      ],
+      "states": {
+        "editLoading": "if isEdit && isReportLoading => <Loading />"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Company System Service (PM2)
+After=network.target
+
+[Service]
+Type=forking
+User=root
+WorkingDirectory=/opt/company-system
+ExecStart=/usr/local/bin/pm2 start /opt/company-system/deploy/pm2.config.js
+ExecReload=/usr/local/bin/pm2 reload all
+ExecStop=/usr/local/bin/pm2 stop all
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

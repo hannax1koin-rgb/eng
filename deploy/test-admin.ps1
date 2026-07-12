@@ -1,0 +1,2 @@
+$proc = Start-Process cmd -Verb RunAs -ArgumentList '/c "D:\6-19-2026\deploy\windows-start.bat" --status > "D:\6-19-2026\deploy\test-status.txt" 2>&1' -Wait -PassThru
+Write-Output "Exit code: $($proc.ExitCode)"
